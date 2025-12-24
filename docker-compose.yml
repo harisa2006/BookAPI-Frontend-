@@ -1,0 +1,19 @@
+version: "3.9"  
+# Version des Compose-Formats (kann auch weggelassen werden, wird von Docker ignoriert)
+
+services:
+  bookapp:
+    build: .
+    # Bedeutet: baue das Docker-Image aus dem aktuellen Ordner (.)
+    # Docker sucht dort den Dockerfile!
+
+    container_name: bookapp
+    # Name des Containers im Docker-System
+
+
+    ports:
+      - "8550:8550"
+      # Flet-Frontend läuft innen auf Port 8550 → nach außen ebenfalls 8550
+
+      - "5000:5000"
+      # Flask-Backend läuft innen auf Port 5000 → nach außen ebenfalls 5000
